@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skeleton Bay Ink | Tattoo Studio — Loleta, CA</title>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --void:    #000000;
+      --abyss:   #050505;
+      --pit:     #090909;
+      --shadow:  #0e0e0e;
+      --dark:    #131313;
+      --panel:   #161616;
+      --red:     #8b0000;
+      --ember:   #c0392b;
+      --blood:   #6b0000;
+      --gold:    #b8960c;
+      --amber:   #d4a017;
+      --bone:    #c8bfa8;
+      --ash:     #7a7570;
+      --white:   #e8e4dc;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--void);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+    }
+
+    /* ── ANNOUNCE ── */
+    .announce {
+      background: var(--blood);
+      text-align: center;
+      padding: 9px 20px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.4em;
+      color: rgba(200,191,168,0.7);
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(139,0,0,0.5);
+      position: relative;
+      z-index: 101;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 30px; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 6%;
+      background: rgba(0,0,0,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(139,0,0,0.25);
+      transition: all 0.3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 46px; width: 46px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(139,0,0,0.6)) grayscale(0.3);
+    }
+
+    .nav-logo-text {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      color: var(--bone);
+      line-height: 1.2;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-size: 0.58rem;
+      letter-spacing: 0.35em;
+      color: var(--ember);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ash);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--bone); }
+
+    .nav-cta {
+      background: var(--blood);
+      border: 1px solid var(--ember);
+      color: var(--bone);
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .nav-cta:hover {
+      background: var(--ember);
+      color: var(--void);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 22px; height: 1px;
+      background: var(--bone);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--void);
+    }
+
+    .hero-bg-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 50%, #0a0000 0%, #000000 100%);
+    }
+
+    /* Dramatic red glow from below */
+    .hero-glow {
+      position: absolute;
+      bottom: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 300px;
+      background: radial-gradient(ellipse, rgba(100,0,0,0.25) 0%, transparent 70%);
+      filter: blur(40px);
+    }
+
+    /* Thin horizontal rule lines */
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 59px,
+          rgba(139,0,0,0.04) 60px
+        );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: 0 24px;
+      padding-top: 100px;
+    }
+
+    .hero-logo-wrap {
+      margin-bottom: 40px;
+    }
+
+    .hero-logo-wrap img {
+      width: 160px; height: 160px;
+      object-fit: contain;
+      filter:
+        drop-shadow(0 0 40px rgba(139,0,0,0.7))
+        drop-shadow(0 0 80px rgba(100,0,0,0.4))
+        grayscale(0.2);
+      animation: floatLogo 5s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-14px) rotate(1deg); }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.6em;
+      color: var(--ember);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      opacity: 0.8;
+    }
+
+    .hero-title {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      line-height: 0.95;
+      color: var(--bone);
+      text-shadow:
+        0 0 40px rgba(139,0,0,0.5),
+        0 0 80px rgba(100,0,0,0.2),
+        2px 2px 0 rgba(0,0,0,0.8);
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--ember);
+      text-shadow:
+        0 0 30px rgba(192,57,43,0.8),
+        0 0 60px rgba(139,0,0,0.4);
+    }
+
+    .hero-rule {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .hero-rule-line {
+      flex: 1;
+      max-width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(139,0,0,0.6));
+    }
+
+    .hero-rule-line.right {
+      background: linear-gradient(270deg, transparent, rgba(139,0,0,0.6));
+    }
+
+    .hero-rule-skull { color: var(--red); font-size: 1rem; }
+
+    .hero-subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+      letter-spacing: 0.55em;
+      color: var(--ash);
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: rgba(200,191,168,0.5);
+      line-height: 1.9;
+      max-width: 500px;
+      margin: 0 auto 52px;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--blood);
+      color: var(--bone);
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 15px 40px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid var(--ember);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--ember);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .btn-primary:hover::before { transform: scaleX(1); }
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-primary:hover { color: var(--void); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ash);
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 15px 40px;
+      text-decoration: none;
+      border: 1px solid rgba(122,117,112,0.3);
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--bone);
+      color: var(--bone);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(139,0,0,0.4);
+      font-family: 'Cinzel', serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px; height: 44px;
+      background: linear-gradient(to bottom, rgba(139,0,0,0.5), transparent);
+      animation: scrollPulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(0.8); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 110px 6%; }
+
+    .section-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.55em;
+      color: var(--ember);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      opacity: 0.8;
+    }
+
+    .section-label::before, .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(139,0,0,0.4));
+    }
+
+    .section-label::after {
+      background: linear-gradient(270deg, transparent, rgba(139,0,0,0.4));
+    }
+
+    .section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      color: var(--bone);
+      text-align: center;
+      margin-bottom: 16px;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: rgba(200,191,168,0.4);
+      font-size: 0.92rem;
+      line-height: 1.9;
+      max-width: 520px;
+      margin: 0 auto 60px;
+      font-weight: 300;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--abyss);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #about::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(139,0,0,0.4), transparent);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-img-wrap { position: relative; }
+
+    .about-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--pit);
+      border: 1px solid rgba(139,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-img-placeholder img {
+      width: 55%;
+      opacity: 0.15;
+      filter: grayscale(1) sepia(0.5);
+    }
+
+    .about-img-placeholder::after {
+      content: 'Studio Photo';
+      position: absolute;
+      bottom: 20px; left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      color: rgba(139,0,0,0.35);
+      text-transform: uppercase;
+    }
+
+    .about-corner {
+      position: absolute;
+      bottom: -16px; right: -16px;
+      width: 80px; height: 80px;
+      border-right: 1px solid rgba(139,0,0,0.3);
+      border-bottom: 1px solid rgba(139,0,0,0.3);
+    }
+
+    .about-corner-tl {
+      position: absolute;
+      top: -16px; left: -16px;
+      width: 80px; height: 80px;
+      border-left: 1px solid rgba(139,0,0,0.3);
+      border-top: 1px solid rgba(139,0,0,0.3);
+    }
+
+    .about-text .section-label { justify-content: flex-start; }
+    .about-text .section-label::before { display: none; }
+    .about-text .section-title { text-align: left; font-size: 2rem; }
+
+    .about-body {
+      color: rgba(200,191,168,0.45);
+      font-size: 0.94rem;
+      line-height: 1.95;
+      font-weight: 300;
+      margin-bottom: 28px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 40px;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 22px 16px;
+      background: var(--pit);
+      border: 1px solid rgba(139,0,0,0.12);
+    }
+
+    .stat-num {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.7rem;
+      color: var(--ember);
+      display: block;
+      text-shadow: 0 0 20px rgba(139,0,0,0.4);
+    }
+
+    .stat-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      color: var(--ash);
+      text-transform: uppercase;
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--void); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: rgba(139,0,0,0.08);
+      border: 1px solid rgba(139,0,0,0.1);
+    }
+
+    .service-card {
+      background: var(--abyss);
+      padding: 44px 32px;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--ember), transparent);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-card:hover {
+      background: var(--pit);
+    }
+
+    .service-icon {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      display: block;
+      filter: grayscale(0.5);
+    }
+
+    .service-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      color: var(--bone);
+      margin-bottom: 12px;
+    }
+
+    .service-desc {
+      font-size: 0.83rem;
+      color: rgba(200,191,168,0.38);
+      line-height: 1.85;
+      font-weight: 300;
+    }
+
+    .service-price {
+      margin-top: 22px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--ember);
+      opacity: 0.7;
+    }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--abyss); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(5) { grid-column: span 2; }
+
+    .gallery-placeholder {
+      width: 100%;
+      padding-top: 80%;
+      background: var(--pit);
+      position: relative;
+    }
+
+    .gallery-item:nth-child(1) .gallery-placeholder { padding-top: 90%; }
+    .gallery-item:nth-child(5) .gallery-placeholder { padding-top: 55%; }
+
+    .gallery-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid rgba(139,0,0,0.1);
+    }
+
+    .gallery-inner .glyph { font-size: 2rem; opacity: 0.12; }
+
+    .gallery-inner span {
+      font-family: 'Cinzel', serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      color: rgba(139,0,0,0.3);
+      text-transform: uppercase;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-overlay-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      color: var(--bone);
+      text-transform: uppercase;
+      border: 1px solid rgba(200,191,168,0.3);
+      padding: 8px 20px;
+    }
+
+    .gallery-cta { text-align: center; margin-top: 44px; }
+
+    /* ── ARTISTS ── */
+    #artists { background: var(--void); }
+
+    .artists-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .artist-card { text-align: center; }
+
+    .artist-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--pit);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(139,0,0,0.15);
+    }
+
+    .artist-photo-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      opacity: 0.07;
+      filter: grayscale(1);
+    }
+
+    .artist-photo::after {
+      content: 'Photo Coming Soon';
+      position: absolute;
+      bottom: 16px; left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Cinzel', serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.25em;
+      color: rgba(139,0,0,0.3);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .artist-photo-gradient {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60%;
+      background: linear-gradient(to top, var(--void), transparent);
+    }
+
+    .artist-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.1em;
+      color: var(--bone);
+      margin-bottom: 6px;
+    }
+
+    .artist-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.35em;
+      color: var(--ember);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      opacity: 0.8;
+    }
+
+    .artist-specialty {
+      font-size: 0.8rem;
+      color: rgba(200,191,168,0.38);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .artist-social {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .artist-social a {
+      width: 30px; height: 30px;
+      border: 1px solid rgba(139,0,0,0.25);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ash);
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-family: 'Cinzel', serif;
+      transition: all 0.3s;
+    }
+
+    .artist-social a:hover {
+      border-color: var(--ember);
+      color: var(--ember);
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--abyss); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: rgba(139,0,0,0.06);
+    }
+
+    .testimonial-card {
+      background: var(--pit);
+      padding: 40px 30px;
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 6rem;
+      color: var(--red);
+      opacity: 0.08;
+      position: absolute;
+      top: 0; left: 20px;
+      line-height: 1;
+    }
+
+    .stars {
+      color: var(--amber);
+      font-size: 0.75rem;
+      margin-bottom: 16px;
+      letter-spacing: 3px;
+      opacity: 0.8;
+    }
+
+    .testimonial-text {
+      font-size: 0.85rem;
+      color: rgba(200,191,168,0.5);
+      line-height: 1.85;
+      font-weight: 300;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    .testimonial-author {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--bone);
+    }
+
+    .testimonial-meta {
+      font-size: 0.68rem;
+      color: rgba(139,0,0,0.5);
+      margin-top: 3px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── BOOKING ── */
+    #booking {
+      background: var(--void);
+      position: relative;
+    }
+
+    #booking::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(139,0,0,0.4), transparent);
+    }
+
+    .booking-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 48px;
+      text-align: left;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      color: var(--ember);
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      background: var(--pit);
+      border: 1px solid rgba(139,0,0,0.2);
+      color: var(--bone);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.88rem;
+      padding: 13px 16px;
+      outline: none;
+      transition: border-color 0.3s;
+      width: 100%;
+    }
+
+    .form-select { appearance: none; cursor: pointer; }
+    .form-select option { background: #0e0e0e; }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: rgba(139,0,0,0.6);
+      background: #0c0c0c;
+    }
+
+    .form-textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit {
+      grid-column: 1 / -1;
+      background: var(--blood);
+      color: var(--bone);
+      border: 1px solid var(--ember);
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 17px 48px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-submit::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--ember);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .form-submit:hover::before { transform: scaleX(1); }
+    .form-submit span { position: relative; z-index: 1; }
+    .form-submit:hover { color: var(--void); }
+
+    .booking-note {
+      margin-top: 20px;
+      font-size: 0.75rem;
+      color: rgba(200,191,168,0.25);
+      font-style: italic;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--abyss); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.4rem;
+      color: var(--bone);
+      margin-bottom: 36px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 26px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid rgba(139,0,0,0.08);
+    }
+
+    .contact-item:last-of-type { border-bottom: none; }
+
+    .contact-icon {
+      font-size: 1rem;
+      width: 40px; height: 40px;
+      border: 1px solid rgba(139,0,0,0.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--ember);
+      opacity: 0.8;
+    }
+
+    .contact-item-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--ember);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      opacity: 0.7;
+    }
+
+    .contact-item-value {
+      color: rgba(200,191,168,0.55);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .hours-grid {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(139,0,0,0.1);
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: rgba(200,191,168,0.35);
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.02);
+    }
+
+    .hours-row .day { color: rgba(200,191,168,0.55); }
+    .hours-row .open { color: var(--ember); opacity: 0.7; }
+
+    .map-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--pit);
+      border: 1px solid rgba(139,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(139,0,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139,0,0,0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .map-pin { font-size: 2.5rem; position: relative; z-index: 1; filter: grayscale(0.3); }
+
+    .map-address-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: rgba(200,191,168,0.4);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .map-link {
+      font-size: 0.7rem;
+      color: var(--ember);
+      text-decoration: none;
+      border: 1px solid rgba(139,0,0,0.3);
+      padding: 8px 20px;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.15em;
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s;
+      opacity: 0.7;
+    }
+
+    .map-link:hover { opacity: 1; border-color: var(--ember); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--void);
+      border-top: 1px solid rgba(139,0,0,0.15);
+      padding: 60px 6% 28px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand img {
+      height: 52px;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 0 10px rgba(139,0,0,0.4)) grayscale(0.2);
+    }
+
+    .footer-brand p {
+      font-size: 0.82rem;
+      color: rgba(200,191,168,0.28);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 24px;
+    }
+
+    .footer-social { display: flex; gap: 8px; }
+
+    .footer-social a {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(139,0,0,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ash);
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-family: 'Cinzel', serif;
+      transition: all 0.3s;
+    }
+
+    .footer-social a:hover { border-color: var(--ember); color: var(--ember); }
+
+    .footer-col h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.35em;
+      color: var(--bone);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      opacity: 0.6;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li { margin-bottom: 10px; }
+
+    .footer-col ul li a {
+      font-size: 0.82rem;
+      color: rgba(200,191,168,0.28);
+      text-decoration: none;
+      transition: color 0.3s;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-col ul li a:hover { color: var(--ember); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.04);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(200,191,168,0.18);
+    }
+
+    .footer-copy span { color: rgba(139,0,0,0.5); }
+
+    /* ── SCROLL FADE ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { top: 28px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .artists-grid { grid-template-columns: 1fr 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .booking-form { grid-template-columns: 1fr; }
+      .form-group.full, .form-submit { grid-column: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .artists-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announce">✦ &nbsp; Walk-ins Welcome &nbsp;·&nbsp; Custom Tattoos &nbsp;·&nbsp; Loleta, CA — Humboldt County &nbsp; ✦</div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">
+      <img src="https://media.base44.com/images/public/6a2bd926e8d262d3e2d053c5/c97b8932b_generated_image.png" alt="Skeleton Bay Ink" />
+      <div class="nav-logo-text">
+        Skeleton Bay Ink
+        <span>Tattoo Studio · Humboldt Co.</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#artists">Artists</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#booking" class="nav-cta">Book Now</a>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-vignette"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-logo-wrap">
+        <img src="https://media.base44.com/images/public/6a2bd926e8d262d3e2d053c5/c97b8932b_generated_image.png" alt="Skeleton Bay Ink" />
+      </div>
+      <p class="hero-eyebrow">Loleta, CA &nbsp;·&nbsp; Humboldt County</p>
+      <h1 class="hero-title">Skeleton<br/><em>Bay Ink</em></h1>
+      <div class="hero-rule">
+        <div class="hero-rule-line"></div>
+        <span class="hero-rule-skull">☠</span>
+        <div class="hero-rule-line right"></div>
+      </div>
+      <p class="hero-subtitle">Where Art Meets the Skin &nbsp;·&nbsp; Custom Tattoo Studio</p>
+      <p class="hero-desc">Custom tattoo artistry crafted with precision, passion, and permanence. Every piece tells your story — we make sure it's worth telling forever.</p>
+      <div class="hero-buttons">
+        <a href="#booking" class="btn-primary"><span>Book a Session</span></a>
+        <a href="#gallery" class="btn-secondary">View Our Work</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-in">
+        <div class="about-img-placeholder">
+          <img src="https://media.base44.com/images/public/6a2bd926e8d262d3e2d053c5/c97b8932b_generated_image.png" alt="studio" />
+        </div>
+        <div class="about-corner"></div>
+        <div class="about-corner-tl"></div>
+      </div>
+      <div class="about-text fade-in">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">Ink With Intent</h2>
+        <p class="about-body">Skeleton Bay Ink was born from a love of dark aesthetics, nautical mythology, and the enduring art of tattooing. Founded in Loleta, deep in the heart of Humboldt County, our studio is a sanctuary for those who wear their identity on their skin.</p>
+        <p class="about-body">Every artist in our studio brings a unique perspective — from neo-traditional and blackwork to fine line and color realism. We collaborate with you from concept to completion to ensure your tattoo is exactly what you envisioned.</p>
+        <a href="#booking" class="btn-primary" style="display:inline-block; margin-top: 8px;"><span>Start Your Journey</span></a>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num">10+</span>
+            <span class="stat-label">Years in the Craft</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">4K+</span>
+            <span class="stat-label">Pieces Created</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">★ 5.0</span>
+            <span class="stat-label">Client Rating</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-desc">Every tattoo is a custom creation. We specialize in multiple styles and techniques to bring your vision to life.</p>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <span class="service-icon">🖋</span>
+        <h3 class="service-name">Custom Design</h3>
+        <p class="service-desc">Work one-on-one with your artist to design an original piece that's uniquely yours — from sketch to skin.</p>
+        <p class="service-price">Starting at $150</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">🌊</span>
+        <h3 class="service-name">Blackwork & Linework</h3>
+        <p class="service-desc">Bold, precise, and timeless. Our blackwork specialists create striking geometric and illustrative pieces.</p>
+        <p class="service-price">Starting at $120</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">🎨</span>
+        <h3 class="service-name">Color Realism</h3>
+        <p class="service-desc">Photorealistic color work that breathes life into portraits, animals, and vibrant compositions.</p>
+        <p class="service-price">Starting at $200</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">💀</span>
+        <h3 class="service-name">Neo-Traditional</h3>
+        <p class="service-desc">Old school spirit, modern execution. Rich colors, bold outlines, and timeless iconography reinvented.</p>
+        <p class="service-price">Starting at $180</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">🔲</span>
+        <h3 class="service-name">Cover-Ups</h3>
+        <p class="service-desc">Transform what was into something stunning. Our experts specialize in creative, complete cover-up work.</p>
+        <p class="service-price">Consultation required</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">⚗️</span>
+        <h3 class="service-name">Touch-Ups & Repair</h3>
+        <p class="service-desc">Breathe new life into faded or aging ink. We restore and refresh existing tattoos with care.</p>
+        <p class="service-price">Starting at $80</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Our Work</h2>
+    <p class="section-desc">A glimpse into the ink we've created. Every piece is a story worth telling.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">
+          <div class="gallery-inner">
+            <span class="glyph">💀</span>
+            <span>Featured Piece</span>
+          </div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-overlay-text">View Full</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">
+          <div class="gallery-inner"><span class="glyph">🌊</span><span>Blackwork</span></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-overlay-text">View Full</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">
+          <div class="gallery-inner"><span class="glyph">🐍</span><span>Realism</span></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-overlay-text">View Full</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">
+          <div class="gallery-inner"><span class="glyph">⚓</span><span>Traditional</span></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-overlay-text">View Full</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">
+          <div class="gallery-inner"><span class="glyph">🌹</span><span>Color Work</span></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-overlay-text">View Full</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">
+          <div class="gallery-inner"><span class="glyph">🔱</span><span>Geometric</span></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-overlay-text">View Full</span></div>
+      </div>
+    </div>
+    <div class="gallery-cta">
+      <a href="https://instagram.com/skeletonbayink" target="_blank" class="btn-secondary">See More on Instagram ↗</a>
+    </div>
+  </section>
+
+  <!-- ARTISTS -->
+  <section id="artists">
+    <div class="section-label">The Team</div>
+    <h2 class="section-title">Meet the Artists</h2>
+    <p class="section-desc">Bringing decades of combined experience, each with a distinct voice and specialty.</p>
+    <div class="artists-grid">
+      <div class="artist-card fade-in">
+        <div class="artist-photo">
+          <div class="artist-photo-inner">💀</div>
+          <div class="artist-photo-gradient"></div>
+        </div>
+        <h3 class="artist-name">Mr. Sideways</h3>
+        <p class="artist-title">Head Artist &amp; Owner</p>
+        <p class="artist-specialty">Blackwork · Neo-Traditional · Cover-Ups</p>
+        <div class="artist-social">
+          <a href="#">ig</a>
+          <a href="#">fb</a>
+        </div>
+      </div>
+      <div class="artist-card fade-in">
+        <div class="artist-photo">
+          <div class="artist-photo-inner">🌊</div>
+          <div class="artist-photo-gradient"></div>
+        </div>
+        <h3 class="artist-name">Artist Name</h3>
+        <p class="artist-title">Resident Artist</p>
+        <p class="artist-specialty">Color Realism · Portraits · Fine Detail</p>
+        <div class="artist-social">
+          <a href="#">ig</a>
+          <a href="#">fb</a>
+        </div>
+      </div>
+      <div class="artist-card fade-in">
+        <div class="artist-photo">
+          <div class="artist-photo-inner">⚓</div>
+          <div class="artist-photo-gradient"></div>
+        </div>
+        <h3 class="artist-name">Artist Name</h3>
+        <p class="artist-title">Guest Artist</p>
+        <p class="artist-specialty">Japanese · Geometric · Ornamental</p>
+        <div class="artist-social">
+          <a href="#">ig</a>
+          <a href="#">fb</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-label">Client Love</div>
+    <h2 class="section-title">What They Say</h2>
+    <p class="section-desc">Real stories from real clients who trusted us with their skin.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Absolute best experience I've ever had at a tattoo studio. The detail work on my sleeve is beyond what I imagined. Clean, professional, and genuinely talented."</p>
+        <p class="testimonial-author">— Jordan M.</p>
+        <p class="testimonial-meta">Full Sleeve · Blackwork</p>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"I was nervous about my first tattoo, but the team made me feel completely at ease. The environment is perfect and the artistry is world-class. I'll never go anywhere else."</p>
+        <p class="testimonial-author">— Ava R.</p>
+        <p class="testimonial-meta">First Tattoo · Fine Line</p>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Cover-up of an old tattoo I thought was beyond saving. They turned it into a stunning neo-trad piece. Couldn't be happier. The consultation process alone was worth it."</p>
+        <p class="testimonial-author">— Marcus T.</p>
+        <p class="testimonial-meta">Cover-Up · Neo-Traditional</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking">
+    <div class="booking-inner">
+      <div class="section-label">Reserve Your Spot</div>
+      <h2 class="section-title">Book a Session</h2>
+      <p class="section-desc">Ready to bring your vision to life? Fill out the form and we'll be in touch within 24 hours to confirm your appointment.</p>
+      <form class="booking-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="Full Name" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" placeholder="(707) 000-0000" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="you@email.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preferred Artist</label>
+          <select class="form-select">
+            <option value="">Any Available Artist</option>
+            <option>Mr. Sideways</option>
+            <option>Other Artist</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Style / Service</label>
+          <select class="form-select">
+            <option value="">Select a Style</option>
+            <option>Custom Design</option>
+            <option>Blackwork &amp; Linework</option>
+            <option>Color Realism</option>
+            <option>Neo-Traditional</option>
+            <option>Cover-Up</option>
+            <option>Touch-Up &amp; Repair</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preferred Date</label>
+          <input type="date" class="form-input" />
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Describe Your Tattoo Idea</label>
+          <textarea class="form-textarea" placeholder="Tell us about your concept, size, placement, reference images, etc."></textarea>
+        </div>
+        <button type="submit" class="form-submit"><span>Send Booking Request →</span></button>
+      </form>
+      <p class="booking-note">* A $50 non-refundable deposit is required to confirm your booking. We'll follow up with payment details after reviewing your request.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">Find Us</div>
+    <h2 class="section-title">Visit the Studio</h2>
+    <p class="section-desc">Walk-ins welcome when availability allows. For guaranteed time, book in advance.</p>
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <h3>Get in Touch</h3>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <p class="contact-item-title">Address</p>
+            <p class="contact-item-value">Loleta, CA 95551<br/>Humboldt County</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <p class="contact-item-title">Phone</p>
+            <p class="contact-item-value">(707) 382-8175</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <p class="contact-item-title">Email</p>
+            <p class="contact-item-value">ink@skeletonbayink.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📸</div>
+          <div>
+            <p class="contact-item-title">Instagram</p>
+            <p class="contact-item-value">@skeletonbayink</p>
+          </div>
+        </div>
+        <div class="hours-grid">
+          <div class="hours-row"><span class="day">Monday</span><span>Closed</span></div>
+          <div class="hours-row"><span class="day">Tuesday – Friday</span><span class="open">11am – 8pm</span></div>
+          <div class="hours-row"><span class="day">Saturday</span><span class="open">10am – 9pm</span></div>
+          <div class="hours-row"><span class="day">Sunday</span><span class="open">11am – 6pm</span></div>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="map-placeholder">
+          <div class="map-grid"></div>
+          <div class="map-pin">📍</div>
+          <p class="map-address-text">Loleta, CA 95551 · Humboldt County</p>
+          <a href="https://maps.google.com/?q=Loleta,+CA+95551" target="_blank" class="map-link">Open in Google Maps →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="https://media.base44.com/images/public/6a2bd926e8d262d3e2d053c5/c97b8932b_generated_image.png" alt="Skeleton Bay Ink" />
+        <p>Where the tide meets the ink. Premium custom tattooing in the heart of Humboldt County — crafted with intention, worn for life.</p>
+        <div class="footer-social">
+          <a href="#" title="Instagram">ig</a>
+          <a href="#" title="Facebook">fb</a>
+          <a href="#" title="TikTok">tt</a>
+          <a href="#" title="Pinterest">pt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#artists">Artists</a></li>
+          <li><a href="#booking">Book Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Custom Design</a></li>
+          <li><a href="#services">Blackwork</a></li>
+          <li><a href="#services">Color Realism</a></li>
+          <li><a href="#services">Neo-Traditional</a></li>
+          <li><a href="#services">Cover-Ups</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#">Aftercare Guide</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Gift Cards</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 <span>Skeleton Bay Ink</span>. All rights reserved.</p>
+      <p class="footer-copy">Loleta, CA · Humboldt County</p>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      nav.style.boxShadow = window.scrollY > 60 ? '0 4px 40px rgba(0,0,0,0.9)' : 'none';
+    });
+
+    function toggleMenu() {
+      const links = document.querySelector('.nav-links');
+      if (links.style.display === 'flex') {
+        links.style.display = 'none';
+      } else {
+        Object.assign(links.style, {
+          display: 'flex', position: 'fixed',
+          top: '76px', left: '0', right: '0',
+          background: 'rgba(0,0,0,0.98)',
+          flexDirection: 'column', alignItems: 'center',
+          padding: '36px', gap: '28px',
+          borderBottom: '1px solid rgba(139,0,0,0.2)'
+        });
+      }
+    }
+
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => document.querySelector('.nav-links').style.display = 'none');
+    });
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit span');
+      btn.textContent = '✓ Request Sent — We\'ll Be in Touch Soon';
+      btn.parentElement.style.background = '#1a0a0a';
+      btn.parentElement.style.borderColor = 'rgba(139,0,0,0.5)';
+      btn.parentElement.disabled = true;
+    }
+  </script>
+</body>
+</html>
