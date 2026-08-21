@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<!-- saved from url=(0400)https://securewalle.com/ext/io/rib?p=uxo4W82utuD5g8is0kOoSYgMzqaTdlS5jyCsDy_9dl5N2_UdiwYt8A1Z9PNZwLPNtJZ-qzLvSPIXLMPDvDuK00mZLFd-rQZTumONaQRQ4G5kvDII8JTQoAMovg9lOsNivqFX6tOgYPEioVmmtrCYAwSJdXGYY_-ggtiD8nkjwa_gABdt2SjmyxOt8JmgqBZlnWIaO0CxAHaQc2WjO7dkgijf2Uv14Z9V3xG1gIuhnhJWR1fx5mHgdpkldza7CWhbqaWEFvfWhDYpfayRsMdmkC4zvTyL5rX0EpKdWwErtBtlWhkSAouI6XL-83_aJ3q-VPLjtbByt4uhBwYOqiT9sleFrmqCXA_cloh8H9Ui1f8 -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=336, initial-scale=1.0">
+  <title>IdentityIQ Banner</title>
+  <style>
+    html, body {
+      width: 336px;
+      height: 280px;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #06101c;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .banner {
+      position: relative;
+      width: 336px;
+      height: 280px;
+      overflow: hidden;
+      display: block;
+      color: #F4F8FF;
+      text-decoration: none;
+      background: #07111f;
+      box-sizing: border-box;
+      cursor: pointer;
+      isolation: isolate;
+    }
+
+    .bg {
+      position: absolute;
+      inset: 0;
+      width: 336px;
+      height: 280px;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .beam {
+      position: absolute;
+      z-index: 2;
+      left: -58px;
+      top: -18px;
+      width: 456px;
+      height: 178px;
+      transform: rotate(17deg);
+      transform-origin: 30% 30%;
+      background:
+        linear-gradient(90deg,
+          rgba(23,107,255,0) 0%,
+          rgba(23,107,255,0.04) 18%,
+          rgba(91,189,255,0.24) 45%,
+          rgba(182,242,255,0.38) 51%,
+          rgba(23,107,255,0.16) 60%,
+          rgba(23,107,255,0) 85%);
+      clip-path: polygon(0 18%, 100% 0, 100% 72%, 0 100%);
+      mix-blend-mode: screen;
+      filter: blur(0.2px);
+      pointer-events: none;
+    }
+
+    .beam-core {
+      position: absolute;
+      z-index: 3;
+      left: 28px;
+      top: 38px;
+      width: 306px;
+      height: 18px;
+      transform: rotate(27deg);
+      background: linear-gradient(90deg, rgba(182,255,255,0), rgba(166,229,255,0.76), rgba(23,107,255,0));
+      box-shadow: 0 0 18px rgba(23,107,255,0.85), 0 0 4px rgba(244,248,255,0.55);
+      opacity: 0.78;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .overlay-art {
+      position: absolute;
+      inset: 0;
+      width: 336px;
+      height: 280px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .brand-badge {
+      position: absolute;
+      z-index: 9;
+      left: 10px;
+      top: 10px;
+      padding: 6px 10px 6px 11px;
+      border-radius: 999px;
+      color: #F4F8FF;
+      font-size: 15px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      background: rgba(2, 8, 18, 0.72);
+      border: 1px solid rgba(136, 206, 255, 0.34);
+      box-shadow: 0 0 18px rgba(23,107,255,0.24), inset 0 0 0 1px rgba(255,255,255,0.04);
+    }
+
+    .brand-badge::after {
+      content: "";
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      margin-top: -3px;
+      border-radius: 50%;
+      background: #B6FF00;
+      box-shadow: 0 0 10px rgba(182,255,0,0.85);
+    }
+
+    .ticker {
+      position: absolute;
+      z-index: 7;
+      right: 10px;
+      top: 10px;
+      width: 116px;
+      height: 54px;
+      border-radius: 12px;
+      background: rgba(2, 10, 22, 0.48);
+      border: 1px solid rgba(23,107,255,0.22);
+      box-shadow: inset 0 0 18px rgba(23,107,255,0.10);
+      overflow: hidden;
+    }
+
+    .ticker .line {
+      position: absolute;
+      left: 12px;
+      height: 3px;
+      border-radius: 5px;
+      background: rgba(126,201,255,0.58);
+      box-shadow: 0 0 7px rgba(23,107,255,0.45);
+    }
+
+    .ticker .line:nth-child(1) { top: 12px; width: 58px; }
+    .ticker .line:nth-child(2) { top: 23px; width: 83px; opacity: 0.42; }
+    .ticker .line:nth-child(3) { top: 34px; width: 38px; opacity: 0.55; }
+    .ticker .dot {
+      position: absolute;
+      right: 13px;
+      top: 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff314f;
+      box-shadow: 0 0 12px rgba(255,49,79,0.75);
+    }
+
+    .threat-marker {
+      position: absolute;
+      z-index: 8;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,49,79,0.92);
+      box-shadow: 0 0 0 4px rgba(255,49,79,0.14), 0 0 15px rgba(255,49,79,0.72);
+    }
+
+    .threat-marker::before,
+    .threat-marker::after {
+      content: "";
+      position: absolute;
+      background: rgba(255,110,128,0.85);
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .threat-marker::before { width: 18px; height: 1px; }
+    .threat-marker::after { width: 1px; height: 18px; }
+
+    .m1 { left: 247px; top: 76px; }
+    .m2 { left: 194px; top: 105px; transform: scale(0.78); }
+    .m3 { left: 286px; top: 118px; transform: scale(0.62); }
+
+    .scan-symbol {
+      position: absolute;
+      z-index: 6;
+      left: 125px;
+      top: 48px;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 1px solid rgba(117,206,255,0.42);
+      box-shadow: 0 0 22px rgba(23,107,255,0.22), inset 0 0 18px rgba(23,107,255,0.11);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(182,255,0,0.10) 0 3px, transparent 4px),
+        radial-gradient(circle, rgba(8,22,43,0.12), rgba(2,8,17,0.30));
+    }
+
+    .scan-symbol::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 40px;
+      height: 1px;
+      background: rgba(182,255,0,0.72);
+      box-shadow: 0 0 8px rgba(182,255,0,0.75);
+    }
+
+    .scan-symbol::after {
+      content: "";
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      left: 40px;
+      width: 1px;
+      background: rgba(117,206,255,0.58);
+      box-shadow: 0 0 8px rgba(23,107,255,0.65);
+    }
+
+    .bottom-panel {
+      position: absolute;
+      z-index: 10;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      height: 126px;
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, rgba(10,25,45,0.94), rgba(5,13,27,0.91) 56%, rgba(8,20,36,0.96)),
+        radial-gradient(circle at 80% 8%, rgba(23,107,255,0.24), transparent 46%);
+      border: 1px solid rgba(140,211,255,0.24);
+      box-shadow: 0 -10px 32px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+
+    .bottom-panel::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 0;
+      width: 190px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #176BFF, #B6FF00, transparent);
+      box-shadow: 0 0 18px rgba(23,107,255,0.9);
+      opacity: 0.95;
+    }
+
+    .bottom-panel::after {
+      content: "";
+      position: absolute;
+      right: -22px;
+      bottom: -28px;
+      width: 126px;
+      height: 86px;
+      border-radius: 50%;
+      background: rgba(23,107,255,0.11);
+      filter: blur(1px);
+    }
+
+    .poster-headline {
+      position: absolute;
+      z-index: 12;
+      left: 13px;
+      top: 144px;
+      width: 215px;
+      height: 76px;
+      overflow: visible;
+    }
+
+    .subheadline {
+      position: absolute;
+      z-index: 13;
+      left: 17px;
+      top: 218px;
+      width: 188px;
+      color: #DCEBFF;
+      font-size: 12px;
+      line-height: 1.24;
+      font-weight: 700;
+      letter-spacing: -0.05px;
+    }
+
+    .mini-alerts {
+      position: absolute;
+      z-index: 14;
+      left: 236px;
+      top: 153px;
+      width: 82px;
+      height: 52px;
+      border-radius: 13px;
+      background: rgba(1, 8, 18, 0.36);
+      border: 1px solid rgba(23,107,255,0.20);
+      box-shadow: inset 0 0 16px rgba(23,107,255,0.08);
+    }
+
+    .mini-alerts i {
+      position: absolute;
+      display: block;
+      height: 3px;
+      border-radius: 4px;
+      background: rgba(143,211,255,0.48);
+    }
+
+    .mini-alerts i:nth-child(1) { width: 35px; left: 13px; top: 13px; }
+    .mini-alerts i:nth-child(2) { width: 49px; left: 13px; top: 24px; opacity: 0.55; }
+    .mini-alerts i:nth-child(3) { width: 24px; left: 13px; top: 35px; opacity: 0.42; }
+
+    .mini-alerts b {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff314f;
+      box-shadow: 0 0 10px rgba(255,49,79,0.8);
+    }
+
+    .btn-cta {
+      position: absolute;
+      z-index: 15;
+      right: 15px;
+      bottom: 16px;
+      width: 104px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      color: #07111F;
+      background: linear-gradient(180deg, #D7FF57 0%, #B6FF00 100%);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.1px;
+      box-shadow: 0 7px 18px rgba(0,0,0,0.36), 0 0 18px rgba(182,255,0,0.34), inset 0 1px 0 rgba(255,255,255,0.55);
+      border: 1px solid rgba(236,255,166,0.9);
+      box-sizing: border-box;
+    }
+
+    .btn-cta::after {
+      content: "›";
+      font-size: 18px;
+      line-height: 1;
+      margin-left: 6px;
+      margin-top: -1px;
+      font-weight: 900;
+    }
+
+    .edge-frame {
+      position: absolute;
+      z-index: 20;
+      inset: 0;
+      border: 1px solid rgba(244,248,255,0.12);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.22);
+      pointer-events: none;
+    }
+  </style>
+<style>*{-webkit-user-select:none!important;-moz-user-select:none!important;-ms-user-select:none!important;user-select:none!important;-webkit-user-drag:none!important;-khtml-user-drag:none!important;-moz-user-drag:none!important;-o-user-drag:none!important;user-drag:none!important}img{pointer-events:none!important}html,body{overflow:hidden!important}</style></head>
+<body>
+  <a class="banner" href="https://www.identityiq.com/identity-theft-protection/checkout-identitydefense/" target="_blank" rel="noopener" aria-label="IdentityIQ - Scan Hidden Identity Risks. View Plans">
+    <img class="bg" src="./a50f0ce689bf4fe79f12652d7279a907.png" alt="">
+    <div class="beam"></div>
+    <div class="beam-core"></div>
+    <img class="overlay-art" src="./ca1984d30efb4898b49ba334169c6275.png" alt="">
+    <div class="brand-badge">IdentityIQ</div>
+
+    <div class="ticker" aria-hidden="true">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="dot"></span>
+    </div>
+
+    <div class="scan-symbol" aria-hidden="true"></div>
+    <span class="threat-marker m1" aria-hidden="true"></span>
+    <span class="threat-marker m2" aria-hidden="true"></span>
+    <span class="threat-marker m3" aria-hidden="true"></span>
+
+    <div class="bottom-panel" aria-hidden="true"></div>
+
+    <svg class="poster-headline" viewBox="0 0 215 76" role="img" aria-label="Scan Hidden Identity Risks">
+      <text x="1" y="25" font-family="Impact, Haettenschweiler, &#39;Arial Narrow&#39;, Arial, sans-serif" font-size="26" letter-spacing="0.2" fill="none" stroke="#176BFF" stroke-width="1.2" opacity="0.78">Scan Hidden</text>
+      <text x="1" y="58" font-family="Impact, Haettenschweiler, &#39;Arial Narrow&#39;, Arial, sans-serif" font-size="30" letter-spacing="0.1" fill="none" stroke="#176BFF" stroke-width="1.25" opacity="0.72">Identity Risks</text>
+      <text x="0" y="24" font-family="Impact, Haettenschweiler, &#39;Arial Narrow&#39;, Arial, sans-serif" font-size="26" letter-spacing="0.2" fill="#F4F8FF">Scan Hidden</text>
+      <text x="0" y="57" font-family="Impact, Haettenschweiler, &#39;Arial Narrow&#39;, Arial, sans-serif" font-size="30" letter-spacing="0.1" fill="#F4F8FF">Identity Risks</text>
+      <rect x="198" y="8" width="5" height="18" rx="2" fill="#ff314f"></rect>
+      <rect x="205" y="18" width="3" height="11" rx="1.5" fill="#B6FF00"></rect>
+    </svg>
+
+    <div class="mini-alerts" aria-hidden="true">
+      <i></i><i></i><i></i><b></b>
+    </div>
+
+    <div class="subheadline">Dark web monitoring and SSN alerts help spot exposure.</div>
+    <div class="btn-cta">View Plans</div>
+    <div class="edge-frame"></div>
+  </a>
+
+<script>
+
+document.addEventListener('contextmenu', e => e.preventDefault(), false);
+document.addEventListener('mousedown', e => { if (e.button !== 0) e.preventDefault(); }, false);
+
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // Sponsored clickable overlay
+    const sponsoredText = document.createElement('div');
+    sponsoredText.className = 'sponsored-text';
+    sponsoredText.innerText = 'Sponsored';
+    sponsoredText.style.position = 'fixed';
+    sponsoredText.style.bottom = '6px';
+    sponsoredText.style.right = '10px';
+    sponsoredText.style.fontSize = '11px';
+    sponsoredText.style.color = '#AAAAAA';
+    sponsoredText.style.cursor = 'pointer';
+    sponsoredText.style.userSelect = 'none';
+    sponsoredText.style.zIndex = '10000';
+    sponsoredText.style.pointerEvents = 'auto';
+    sponsoredText.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const clickUrl = 'https://adsvista.com/';
+        if (window.ipc?.postMessage) {
+            window.ipc.postMessage(JSON.stringify({ action: 'open_external', data: { url: clickUrl } }));
+        } else if (window.chrome?.webview?.postMessage) {
+            window.chrome.webview.postMessage({ action: 'open_external', data: { url: clickUrl } });
+        } else {
+            window.open(clickUrl, '_blank', 'noopener,noreferrer');
+        }
+    });
+    document.body.appendChild(sponsoredText);
+    
+    const closeBtn = document.createElement('div');
+    closeBtn.className = 'btn-close';
+    closeBtn.innerHTML = '×';
+    closeBtn.style.position = 'absolute';
+    closeBtn.style.top = '2px';
+    closeBtn.style.right = '2px';
+    closeBtn.style.width = '16px';
+    closeBtn.style.height = '16px';
+    closeBtn.style.fontSize = '12px';
+    closeBtn.style.display = 'flex';
+    closeBtn.style.alignItems = 'center';
+    closeBtn.style.justifyContent = 'center';
+    closeBtn.style.cursor = 'pointer';
+    closeBtn.style.borderRadius = '50%';
+    closeBtn.style.backgroundColor = 'rgba(0,0,0,0.4)';
+    closeBtn.style.color = 'white';
+    closeBtn.style.textShadow = '0 0 2px rgba(0,0,0,0.8)';
+    closeBtn.style.border = '1px solid rgba(255,255,255,0.3)';
+    closeBtn.style.zIndex = '10000';
+    closeBtn.style.pointerEvents = 'auto';
+    closeBtn.style.userSelect = 'none';
+    closeBtn.style.opacity = '0.7';
+    closeBtn.style.transition = 'opacity 0.2s ease';
+    closeBtn.addEventListener('mouseenter', () => closeBtn.style.opacity = '1');
+    closeBtn.addEventListener('mouseleave', () => closeBtn.style.opacity = '0.7');
+    document.body.appendChild(closeBtn);
+    
+    // Handle close/skip buttons
+    document.querySelectorAll('.btn-no, .skip-link, .btn-close').forEach(btn => {
+        btn.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation?.();
+            if ('https://securewalle.com/ext/io/close?p=uxo4W82utuD5g8is0kOoSYgMzqaTdlS5jyCsDy_9dl5N2_UdiwYt8A1Z9PNZwLPNtJZ-qzLvSPIXLMPDvDuK00mZLFd-rQZTumONaQRQ4G5kvDII8JTQoAMovg9lOsNivqFX6tOgYPEioVmmtrCYAwSJdXGYY_-ggtiD8nkjwa_gABdt2SjmyxOt8JmgqBZlnWIaO0CxAHaQc2WjO7dkgijf2Uv14Z9V3xG1gIuhnhJWR1fx5mHgdpkldza7CWhbqaWEFvfWhDYpfayRsMdmkC4zvTyL5rX0EpKdWwErtBtlWhkSAouI6XL-83_aJ3q-VPLjtbByt4uhBwYOqiT9sleFrmqCXA_cloh8H9Ui1f8') navigator.sendBeacon('https://securewalle.com/ext/io/close?p=uxo4W82utuD5g8is0kOoSYgMzqaTdlS5jyCsDy_9dl5N2_UdiwYt8A1Z9PNZwLPNtJZ-qzLvSPIXLMPDvDuK00mZLFd-rQZTumONaQRQ4G5kvDII8JTQoAMovg9lOsNivqFX6tOgYPEioVmmtrCYAwSJdXGYY_-ggtiD8nkjwa_gABdt2SjmyxOt8JmgqBZlnWIaO0CxAHaQc2WjO7dkgijf2Uv14Z9V3xG1gIuhnhJWR1fx5mHgdpkldza7CWhbqaWEFvfWhDYpfayRsMdmkC4zvTyL5rX0EpKdWwErtBtlWhkSAouI6XL-83_aJ3q-VPLjtbByt4uhBwYOqiT9sleFrmqCXA_cloh8H9Ui1f8');
+            if (window.ipc?.postMessage) {
+                window.ipc.postMessage(JSON.stringify({ action: 'hide_window' }));
+            } else if (window.chrome?.webview?.postMessage) {
+                window.chrome.webview.postMessage({ action: 'hide_window' });
+            } else if (window.parent?.postMessage) {
+                window.parent.postMessage({ type: 'close-banner' }, '*');
+            } else {
+                window.close();
+            }
+        });
+    });
+
+    // Handle internal navigation buttons
+    document.querySelectorAll('.btn-int').forEach(btn => {
+        btn.addEventListener('click', e => {
+            e.preventDefault();
+            if (window.ipc?.postMessage) {
+                window.ipc.postMessage(JSON.stringify({ action: 'open_internal', data: { url: 'https://securewalle.com/ext/io/rdio?p=uxo4W82utuD5g8is0kOoSYgMzqaTdlS5jyCsDy_9dl5N2_UdiwYt8A1Z9PNZwLPNtJZ-qzLvSPIXLMPDvDuK00mZLFd-rQZTumONaQRQ4G5kvDII8JTQoAMovg9lOsNivqFX6tOgYPEioVmmtrCYAwSJdXGYY_-ggtiD8nkjwa_gABdt2SjmyxOt8JmgqBZlnWIaO0CxAHaQc2WjO7dkgijf2Uv14Z9V3xG1gIuhnhJWR1fx5mHgdpkldza7CWhbqaWEFvfWhDYpfayRsMdmkC4zvTyL5rX0EpKdWwErtBtlWhkSAouI6XL-83_aJ3q-VPLjtbByt4uhBwYOqiT9sleFrmqCXA_cloh8H9Ui1f8' } }));
+            } else if (window.chrome?.webview?.postMessage) {
+                window.chrome.webview.postMessage({ action: 'open_internal', data: { url: 'https://securewalle.com/ext/io/rdio?p=uxo4W82utuD5g8is0kOoSYgMzqaTdlS5jyCsDy_9dl5N2_UdiwYt8A1Z9PNZwLPNtJZ-qzLvSPIXLMPDvDuK00mZLFd-rQZTumONaQRQ4G5kvDII8JTQoAMovg9lOsNivqFX6tOgYPEioVmmtrCYAwSJdXGYY_-ggtiD8nkjwa_gABdt2SjmyxOt8JmgqBZlnWIaO0CxAHaQc2WjO7dkgijf2Uv14Z9V3xG1gIuhnhJWR1fx5mHgdpkldza7CWhbqaWEFvfWhDYpfayRsMdmkC4zvTyL5rX0EpKdWwErtBtlWhkSAouI6XL-83_aJ3q-VPLjtbByt4uhBwYOqiT9sleFrmqCXA_cloh8H9Ui1f8' } });
+            } else {
+                window.open('https://securewalle.com/ext/io/rdio?p=uxo4W82utuD5g8is0kOoSYgMzqaTdlS5jyCsDy_9dl5N2_UdiwYt8A1Z9PNZwLPNtJZ-qzLvSPIXLMPDvDuK00mZLFd-rQZTumONaQRQ4G5kvDII8JTQoAMovg9lOsNivqFX6tOgYPEioVmmtrCYAwSJdXGYY_-ggtiD8nkjwa_gABdt2SjmyxOt8JmgqBZlnWIaO0CxAHaQc2WjO7dkgijf2Uv14Z9V3xG1gIuhnhJWR1fx5mHgdpkldza7CWhbqaWEFvfWhDYpfayRsMdmkC4zvTyL5rX0EpKdWwErtBtlWhkSAouI6XL-83_aJ3q-VPLjtbByt4uhBwYOqiT9sleFrmqCXA_cloh8H9Ui1f8', '_blank', 'noopener,noreferrer');
+            }
+        });
+    });
+
+    // Handle CTA/Yes buttons
+    document.querySelectorAll('.btn-yes, .btn-cta').forEach(btn => {
+        btn.addEventListener('click', e => {
+            e.preventDefault();
+            if (window.ipc?.postMessage) {
+                window.ipc.postMessage(JSON.stringify({ action: 'open_external', data: { url: 'https://securewalle.com/ext/io/rdio?p=uxo4W82utuD5g8is0kOoSYgMzqaTdlS5jyCsDy_9dl5N2_UdiwYt8A1Z9PNZwLPNtJZ-qzLvSPIXLMPDvDuK00mZLFd-rQZTumONaQRQ4G5kvDII8JTQoAMovg9lOsNivqFX6tOgYPEioVmmtrCYAwSJdXGYY_-ggtiD8nkjwa_gABdt2SjmyxOt8JmgqBZlnWIaO0CxAHaQc2WjO7dkgijf2Uv14Z9V3xG1gIuhnhJWR1fx5mHgdpkldza7CWhbqaWEFvfWhDYpfayRsMdmkC4zvTyL5rX0EpKdWwErtBtlWhkSAouI6XL-83_aJ3q-VPLjtbByt4uhBwYOqiT9sleFrmqCXA_cloh8H9Ui1f8' } }));
+            } else if (window.chrome?.webview?.postMessage) {
+                window.chrome.webview.postMessage({ action: 'open_external', data: { url: 'https://securewalle.com/ext/io/rdio?p=uxo4W82utuD5g8is0kOoSYgMzqaTdlS5jyCsDy_9dl5N2_UdiwYt8A1Z9PNZwLPNtJZ-qzLvSPIXLMPDvDuK00mZLFd-rQZTumONaQRQ4G5kvDII8JTQoAMovg9lOsNivqFX6tOgYPEioVmmtrCYAwSJdXGYY_-ggtiD8nkjwa_gABdt2SjmyxOt8JmgqBZlnWIaO0CxAHaQc2WjO7dkgijf2Uv14Z9V3xG1gIuhnhJWR1fx5mHgdpkldza7CWhbqaWEFvfWhDYpfayRsMdmkC4zvTyL5rX0EpKdWwErtBtlWhkSAouI6XL-83_aJ3q-VPLjtbByt4uhBwYOqiT9sleFrmqCXA_cloh8H9Ui1f8' } });
+            } else {
+                window.open('https://securewalle.com/ext/io/rdio?p=uxo4W82utuD5g8is0kOoSYgMzqaTdlS5jyCsDy_9dl5N2_UdiwYt8A1Z9PNZwLPNtJZ-qzLvSPIXLMPDvDuK00mZLFd-rQZTumONaQRQ4G5kvDII8JTQoAMovg9lOsNivqFX6tOgYPEioVmmtrCYAwSJdXGYY_-ggtiD8nkjwa_gABdt2SjmyxOt8JmgqBZlnWIaO0CxAHaQc2WjO7dkgijf2Uv14Z9V3xG1gIuhnhJWR1fx5mHgdpkldza7CWhbqaWEFvfWhDYpfayRsMdmkC4zvTyL5rX0EpKdWwErtBtlWhkSAouI6XL-83_aJ3q-VPLjtbByt4uhBwYOqiT9sleFrmqCXA_cloh8H9Ui1f8', '_blank', 'noopener,noreferrer');
+            }
+        });
+    });
+    
+    // Treat a click anywhere on the banner as a CTA, except the interactive controls and form fields
+    document.addEventListener('click', e => {
+        if (e.target.closest('.btn-no, .skip-link, .btn-close, .btn-int, .btn-yes, .btn-cta, .sponsored-text, input, textarea, select, [contenteditable]')) return;
+        e.preventDefault();
+        if (window.ipc?.postMessage) {
+            window.ipc.postMessage(JSON.stringify({ action: 'open_external', data: { url: 'https://securewalle.com/ext/io/rdio?p=uxo4W82utuD5g8is0kOoSYgMzqaTdlS5jyCsDy_9dl5N2_UdiwYt8A1Z9PNZwLPNtJZ-qzLvSPIXLMPDvDuK00mZLFd-rQZTumONaQRQ4G5kvDII8JTQoAMovg9lOsNivqFX6tOgYPEioVmmtrCYAwSJdXGYY_-ggtiD8nkjwa_gABdt2SjmyxOt8JmgqBZlnWIaO0CxAHaQc2WjO7dkgijf2Uv14Z9V3xG1gIuhnhJWR1fx5mHgdpkldza7CWhbqaWEFvfWhDYpfayRsMdmkC4zvTyL5rX0EpKdWwErtBtlWhkSAouI6XL-83_aJ3q-VPLjtbByt4uhBwYOqiT9sleFrmqCXA_cloh8H9Ui1f8' } }));
+        } else if (window.chrome?.webview?.postMessage) {
+            window.chrome.webview.postMessage({ action: 'open_external', data: { url: 'https://securewalle.com/ext/io/rdio?p=uxo4W82utuD5g8is0kOoSYgMzqaTdlS5jyCsDy_9dl5N2_UdiwYt8A1Z9PNZwLPNtJZ-qzLvSPIXLMPDvDuK00mZLFd-rQZTumONaQRQ4G5kvDII8JTQoAMovg9lOsNivqFX6tOgYPEioVmmtrCYAwSJdXGYY_-ggtiD8nkjwa_gABdt2SjmyxOt8JmgqBZlnWIaO0CxAHaQc2WjO7dkgijf2Uv14Z9V3xG1gIuhnhJWR1fx5mHgdpkldza7CWhbqaWEFvfWhDYpfayRsMdmkC4zvTyL5rX0EpKdWwErtBtlWhkSAouI6XL-83_aJ3q-VPLjtbByt4uhBwYOqiT9sleFrmqCXA_cloh8H9Ui1f8' } });
+        } else {
+            window.open('https://securewalle.com/ext/io/rdio?p=uxo4W82utuD5g8is0kOoSYgMzqaTdlS5jyCsDy_9dl5N2_UdiwYt8A1Z9PNZwLPNtJZ-qzLvSPIXLMPDvDuK00mZLFd-rQZTumONaQRQ4G5kvDII8JTQoAMovg9lOsNivqFX6tOgYPEioVmmtrCYAwSJdXGYY_-ggtiD8nkjwa_gABdt2SjmyxOt8JmgqBZlnWIaO0CxAHaQc2WjO7dkgijf2Uv14Z9V3xG1gIuhnhJWR1fx5mHgdpkldza7CWhbqaWEFvfWhDYpfayRsMdmkC4zvTyL5rX0EpKdWwErtBtlWhkSAouI6XL-83_aJ3q-VPLjtbByt4uhBwYOqiT9sleFrmqCXA_cloh8H9Ui1f8', '_blank', 'noopener,noreferrer');
+        }
+    });
+});
+</script>
+<div class="sponsored-text" style="position: fixed; bottom: 6px; right: 10px; font-size: 11px; color: rgb(170, 170, 170); cursor: pointer; user-select: none; z-index: 10000; pointer-events: auto;">Sponsored</div><div class="btn-close" style="position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; font-size: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; background-color: rgba(0, 0, 0, 0.4); color: white; text-shadow: rgba(0, 0, 0, 0.8) 0px 0px 2px; border: 1px solid rgba(255, 255, 255, 0.3); z-index: 10000; pointer-events: auto; user-select: none; opacity: 0.7; transition: opacity 0.2s;">×</div></body></html>
